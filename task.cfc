@@ -41,10 +41,8 @@ component {
 					jar : v.jar ?: '',
 					light : v.light ?: ''
 				}
-				// These versions don't have jars, so ignore
 			} )
-			.valueArray()
-			.filter( (v)=>!v.version.reFindNoCase( '(5\.3\.1\+91|5\.3\.3\+67|5\.3\.1\+91|5\.3\.3\+67|5\.3\.8\+84)' ) ) // snapshot|rc|beta|alpha
+			.valueArray();
 		} else {
 			print.line( local.luceeVersions );
 			throw( 'Response from Lucee API is not JSON.' );
@@ -74,7 +72,9 @@ component {
 
 		// -------------------------------------------------------------------------------
 
-		var minVersion = '5.2.8';
+		// Cut off in the early 6.x series. Older builds are no longer downloadable from
+		// GitHub Releases, Maven Central or the Lucee update server, so skip them entirely.
+		var minVersion = '6.0.2';
 		print.line( 'looking for missing versions starting at #minVersion#' )
 		var missingVersions = []
 			// Lucee versions later than minVersion and not in ForgeBox
