@@ -4,9 +4,11 @@ on:
   # Enable manual workflow runs
   workflow_dispatch:
   schedule:
-    # Run every 2 hours.
+    # Run every 2 hours, offset off the top of the hour.
+    # GitHub's schedule event is best-effort and the top of the hour is its
+    # documented high-load window, where queued runs get delayed or dropped.
     # @see https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule
-    - cron: 0 */2 * * *
+    - cron: 17 */2 * * *
 
 jobs:
   build:
